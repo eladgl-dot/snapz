@@ -19,7 +19,7 @@
   :root {
     --table:#f3e6dc; --table2:#ead6c8; --ink:#4d3f52; --muted:#8c7a88;
     --c1:#f7b7a3; --c2:#a8d8c8; --c3:#c7b8ea; --c4:#ffd98a; --c5:#9cc9f0; --c6:#f5a9c8; --c0:#e8e2dc;
-    --slot:#e2cfc2; --panel:#fff8f2; --trayc:#e9d7ca; --lip:var(--lip); --font:"Fredoka",Rubik,system-ui,"Segoe UI",sans-serif; --good:#7cc79a; --bad:#ef8f86; --gold:#f4c542;
+    --slot:#e2cfc2; --neg:#f27a6e; --panel:#fff8f2; --trayc:#e9d7ca; --lip:var(--lip); --font:"Fredoka",Rubik,system-ui,"Segoe UI",sans-serif; --good:#7cc79a; --bad:#ef8f86; --gold:#f4c542;
   }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; overflow:hidden; }
@@ -172,6 +172,20 @@
   .playbtn .pico { width:58px; height:58px; flex:none; border-radius:50%; background:#fff; color:#ff7a55; display:grid; place-items:center; box-shadow:inset 0 -4px 0 #ffd9cc, 0 3px 0 #c95f4066; }
   .playbtn .pico svg { width:34px; height:34px; margin-left:5px; }
   .playbtn .ptxt { line-height:1; }
+  .ver { text-align:center; font-size:13px; color:var(--muted); opacity:.75; margin-top:4px; }
+  /* ---------- 3D mode: the buttons stay (they take the taps), the picture comes from the 3D canvas ---------- */
+  #c3d { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; display:none; }
+  .three .tray { background:transparent !important; box-shadow:none !important; }
+  .three .blk .face, .three .blk .coins .coin { visibility:hidden; }
+  .three .blk.sel { transform:none; }
+  .three .blk, .three .blk.bounceback { animation:none !important; }
+  .dimBtn { font:700 15px var(--font); }
+  .dimBtn.off { opacity:.6; }
+  .diffs { display:flex; gap:6px; justify-content:center; background:color-mix(in srgb,var(--panel) 60%,transparent); border-radius:999px; padding:5px; align-self:center; margin-top:-4px; }
+  .dbtn { font:700 17px var(--font); min-height:44px; min-width:76px; padding:6px 14px; border-radius:999px; background:var(--panel); color:var(--muted); }
+  .dbtn.on { background:var(--ink); color:var(--panel); box-shadow:inset 0 -3px 0 #0003, 0 3px 0 #0002; }
+  .blk.neg .face { color:#fff; -webkit-text-stroke:1.5px color-mix(in srgb,var(--neg) 55%,#000); }
+  .skin-neon .blk.neg .face { color:var(--neg); -webkit-text-stroke:0; }
   @media (hover:hover) {
     .btn.playbtn:hover { animation:playwig .7s ease-in-out infinite; filter:brightness(1.06) saturate(1.1); box-shadow:inset 0 -7px 0 #0000001f, inset 0 5px 0 #ffffff80, 0 11px 0 #c95f40, 0 20px 30px #ff7a5566, 0 0 0 6px #ffffff66; }
     .btn.playbtn:hover .pico { animation:picopop .7s ease-in-out infinite; }
@@ -287,7 +301,7 @@
 
   /* ================= STYLE SKINS (class on #frame) ================= */
   /* Wooden desk toy */
-  .skin-wood { --table:#5b7a5f; --table2:#3f5a45; --ink:#4a2e14; --muted:#e9dcc0; --panel:#f6e8cc; --trayc:#7a5236; --lip:#a77b4e; --slot:#6a4630;
+  .skin-wood { --neg:#c8553d; --table:#5b7a5f; --table2:#3f5a45; --ink:#4a2e14; --muted:#e9dcc0; --panel:#f6e8cc; --trayc:#7a5236; --lip:#a77b4e; --slot:#6a4630;
     --c1:#e8b27a; --c2:#d9a86b; --c3:#c98f58; --c4:#f0c98a; --c5:#ddb07c; --c6:#c7905e; --c0:#efdcb8; }
   .skin-wood .tray { background:repeating-linear-gradient(90deg,#7a5236 0 6px,#80583b 6px 13px,#74502f 13px 18px); box-shadow:inset 0 4px 10px #0005; }
   .skin-wood .plate .lbl, .skin-wood .hint, .skin-wood .stat small { color:#8a6a48; }
@@ -301,7 +315,7 @@
   .skin-wood .timer { background:#4d3420; }
 
   /* Neon arcade */
-  .skin-neon { --table:#1d2142; --table2:#0a0b16; --ink:#eef0ff; --muted:#9aa0d6; --panel:#171a33; --trayc:#0f1124; --lip:#000; --slot:#0b0c1c;
+  .skin-neon { --neg:#ff3b5c; --table:#1d2142; --table2:#0a0b16; --ink:#eef0ff; --muted:#9aa0d6; --panel:#171a33; --trayc:#0f1124; --lip:#000; --slot:#0b0c1c;
     --c1:#ff4fd8; --c2:#3ef0ff; --c3:#b6ff4a; --c4:#ffe14a; --c5:#7c8cff; --c6:#ff7a4a; --c0:#cfd3ff; }
   .skin-neon .key:not(.playbtn):not(#pauseBtn), .skin-neon .stat, .skin-neon .plate, .skin-neon .unlock, .skin-neon .lvl, .skin-neon .scard, .skin-neon .secthead { box-shadow:0 0 0 1.5px #3ef0ff55, 0 0 14px #3ef0ff22; }
   .skin-neon .tray { box-shadow:inset 0 0 0 2px #ff4fd855, inset 0 0 30px #ff4fd822; }
@@ -322,7 +336,7 @@
   .skin-neon .plate .target, .skin-neon .logo span { text-shadow:0 0 10px #3ef0ff; }
 
   /* Jelly candy */
-  .skin-jelly { --table:#fff0fb; --table2:#e2efff; --ink:#5a2d6e; --muted:#a07ab0; --panel:#ffffffd9; --trayc:#ffe3f3; --lip:#f2bfdc; --slot:#f6dcee;
+  .skin-jelly { --neg:#ff3d3d; --table:#fff0fb; --table2:#e2efff; --ink:#5a2d6e; --muted:#a07ab0; --panel:#ffffffd9; --trayc:#ffe3f3; --lip:#f2bfdc; --slot:#f6dcee;
     --c1:#ff5c8a; --c2:#2fc4ff; --c3:#ffb020; --c4:#a25cff; --c5:#3ddc84; --c6:#ff7ad9; --c0:#ffc9e0; }
   .skin-jelly .face { border-radius:34%; color:#fff; -webkit-text-stroke:2px color-mix(in srgb,var(--fill) 60%,#000); background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--fill) 55%,#fff),var(--fill) 55%,color-mix(in srgb,var(--fill) 80%,#000));
     box-shadow:inset 0 -8px 0 #00000022, inset 0 0 0 2px #ffffff55, 0 6px 0 color-mix(in srgb,var(--fill) 65%,#000), 0 12px 16px color-mix(in srgb,var(--fill) 50%,transparent); animation:jiggle 2.4s ease-in-out infinite; animation-delay:var(--d,0s); }
@@ -335,7 +349,7 @@
   .skin-jelly .blk.bare .face::before { display:none; }
 
   /* Paper craft */
-  .skin-paper { --table:#f3efe6; --table2:#e6dfd0; --ink:#333; --muted:#857d6e; --panel:#fffdf7; --trayc:#e9e2d2; --lip:#0000; --slot:#ddd5c4;
+  .skin-paper { --neg:#e0705f; --table:#f3efe6; --table2:#e6dfd0; --ink:#333; --muted:#857d6e; --panel:#fffdf7; --trayc:#e9e2d2; --lip:#0000; --slot:#ddd5c4;
     --c1:#e8c07a; --c2:#9cc3b0; --c3:#e59a8b; --c4:#b7a6d9; --c5:#8fb4d9; --c6:#f0a8b8; --c0:#f4efe4; }
   .skin-paper .frame, .skin-paper.frame { background:radial-gradient(#0000000a 1px,transparent 1.5px) 0 0/14px 14px, linear-gradient(var(--table),var(--table2)); }
   .skin-paper .key:not(.playbtn):not(#pauseBtn), .skin-paper .stat, .skin-paper .plate, .skin-paper .unlock, .skin-paper .lvl, .skin-paper .scard, .skin-paper .secthead { box-shadow:3px 3px 0 #0000002a; border:1.5px solid #0000001a; }
@@ -360,7 +374,7 @@
   <button id="vPhone" class="on" type="button">Phone</button>
   <button id="vPc" type="button">PC</button>
   <button id="demoUnlock" type="button">Demo: +100 answers</button><button id="demoCoins" type="button">+200 coins</button>
-  <span>v1.0.0</span>
+  <span>v2.0.0</span>
 </div>
 
 <div class="stagewrap" id="stagewrap">
@@ -423,7 +437,7 @@
   <div class="pause" id="pause">
     <div class="card">
       <h2 data-t="paused"></h2>
-      <div class="row2"><button class="icon key langBtn" type="button" aria-label="language">EN</button><button class="icon key muteBtn" type="button" aria-label="sound"><svg class="icoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="icoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+      <div class="row2"><button class="icon key dimBtn" type="button" aria-label="3D">3D</button><button class="icon key langBtn" type="button" aria-label="language">EN</button><button class="icon key muteBtn" type="button" aria-label="sound"><svg class="icoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="icoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
       <button class="btn key" id="resume" type="button" data-t="resume"></button>
       <div class="row2"><button class="btn2 key" id="restart" type="button" data-t="restart"></button><button class="btn2 key" id="pauseHome" type="button" data-t="home"></button></div>
     </div>
@@ -431,7 +445,7 @@
 
   <div class="home show" id="home">
     <div class="homecol">
-      <div class="row2" style="justify-content:flex-end;margin-bottom:-10px"><button class="icon key langBtn" type="button" aria-label="language">EN</button><button class="icon key muteBtn" type="button" aria-label="sound"><svg class="icoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="icoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+      <div class="row2" style="justify-content:flex-end;margin-bottom:-10px"><button class="icon key dimBtn" type="button" aria-label="3D">3D</button><button class="icon key langBtn" type="button" aria-label="language">EN</button><button class="icon key muteBtn" type="button" aria-label="sound"><svg class="icoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="icoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
       <div class="logo" id="logo"></div>
       <div class="tagline" data-t="tagline"></div>
       <div class="homestats">
@@ -440,22 +454,25 @@
         <div class="stat"><small data-t="answers"></small><b class="bdi" id="homeTotal">0</b></div>
       </div>
       <button class="btn key playbtn" id="play" type="button"><span class="pico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span><span class="ptxt" data-t="play"></span></button>
+      <div class="diffs" id="diffs" role="radiogroup"></div>
       <button class="secthead key" type="button" data-sect="stylesSect"><span data-t="styles"></span><span class="ssum bdi" id="stylesSum"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="sectbody" id="stylesSect"><div><div class="styles" id="styles"></div></div></div>
       <button class="secthead key" type="button" data-sect="shopSect"><span data-t="shopHome"></span><span class="ssum" id="shopSum"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="sectbody" id="shopSect"><div><div class="shop" style="margin:0"><div class="shopItems"></div></div></div></div>
+      <div class="ver bdi">SNAPZ <span>v2.0.0</span></div>
     </div>
   </div>
 </div>
 </div>
 
+<script src="js/logic.js"></script>
 <script>
 /* ================= text: Hebrew default + EN ================= */
 const T = {
   he: { score:'ניקוד', best:'שיא', make:'בנו את המספר', timeUp:'נגמר הזמן!', again:'עוד סיבוב', level:'שלב', home:'מסך הבית', paused:'הפסקה', resume:'המשיכו', restart:'מההתחלה',
         play:'שחקו', styles:'סגנונות', shopHome:'שדרוגים', showAll:'לכל השדרוגים ←', openOf:(a, b) => `${a} מתוך ${b} פתוחים`, answers:'תשובות', tagline:'מחברים. מצמידים. מושלם. מספק.', unlocked:'פתוח', chosen:'נבחר ✓', more:n => `עוד ${n} תשובות`, newStyle:n => `נפתח: ${n}!`,
         sNames:{ clay:'חימר רך', wood:'צעצוע עץ', neon:'זכוכית ניאון', jelly:'ג׳לי', paper:'נייר' },
-        pick:n => `בחרו ${n} קוביות`, tooBig:'גדול מדי!', wrong:'כמעט! נסו שוב', levelUp:n => `שלב ${n}!`, shop:'שדרוגים לסיבוב הבא',
+        pick:n => `בחרו ${n} קוביות`, pickMul:'בחרו 2 קוביות לכפל ×', noFit:'לא מסתדר בכפל!', diffs:{ easy:'קל', normal:'רגיל', hard:'קשה' }, mulW:'כפל! ✖️', fiveW:'5 קוביות! אלופים!', tooBig:'גדול מדי!', wrong:'כמעט! נסו שוב', levelUp:n => `שלב ${n}!`, shop:'שדרוגים לסיבוב הבא',
         max:'מקס׳', use:'השתמשו', inUse:'בשימוש', on:'פועל', off:'כבוי', secondB:'הזדמנות שנייה!', giftB:'מתנה יומית +10',
         cats:{ time:'זמן', coins:'מטבעות', help:'עזרה', fun:'כיף' },
         u:{ time:['עוד זמן','+3 שניות לבר'], luck:['יותר מטבעות','+10% סיכוי למטבעות'], hints:['רמז','מראה קובייה נכונה'],
@@ -471,7 +488,7 @@ const T = {
   en: { score:'Score', best:'Best', make:'Make the number', timeUp:'Time\'s up!', again:'Play again', level:'Level', home:'Home', paused:'Paused', resume:'Resume', restart:'Restart',
         play:'Play', styles:'Styles', shopHome:'Upgrades', showAll:'All upgrades →', openOf:(a, b) => `${a} of ${b} unlocked`, answers:'Answers', tagline:'Add. Snap. Perfect. Satisfying.', unlocked:'Unlocked', chosen:'Selected ✓', more:n => `${n} more answers`, newStyle:n => `Unlocked: ${n}!`,
         sNames:{ clay:'Soft Clay', wood:'Wooden Toy', neon:'Neon Glass', jelly:'Candy Jelly', paper:'Paper' },
-        pick:n => `Pick ${n} blocks`, tooBig:'Too big!', wrong:'Almost! Try again', levelUp:n => `Level ${n}!`, shop:'Upgrades for next run',
+        pick:n => `Pick ${n} blocks`, pickMul:'Pick 2 blocks to multiply ×', noFit:"Won't multiply to it!", diffs:{ easy:'Easy', normal:'Normal', hard:'Hard' }, mulW:'Times! ✖️', fiveW:'5 blocks! Champion!', tooBig:'Too big!', wrong:'Almost! Try again', levelUp:n => `Level ${n}!`, shop:'Upgrades for next run',
         max:'Max', use:'Use', inUse:'In use', on:'On', off:'Off', secondB:'Second chance!', giftB:'Daily gift +10',
         cats:{ time:'Time', coins:'Coins', help:'Help', fun:'Fun' },
         u:{ time:['More time','+3 seconds on the bar'], luck:['More coins','+10% coin chance'], hints:['Hint','Shows a right block'],
@@ -595,21 +612,17 @@ document.addEventListener('pointerdown', e => { const k = e.target.closest('.key
 document.addEventListener('pointerup',   e => { const k = e.target.closest('.key'); if (k && !k.disabled) play('release'); }, { passive:true });
 
 /* ================= levels: easy start, harder step by step ================= */
-const LEVELS = [ // from = correct answers needed · max = biggest number · sec = full bar · refill · p4 = chance of a 4-block target · coin = chance of coins · penalty on a wrong pick · idle hint
-  { from:0,  max:5, sec:26, refill:.40, p4:0,   coin:.9,  penalty:0,   idle:true },
-  { from:5,  max:7, sec:22, refill:.34, p4:0,   coin:.65, penalty:0,   idle:true },
-  { from:12, max:9, sec:18, refill:.30, p4:0,   coin:.5,  penalty:.03, idle:false },
-  { from:20, max:9, sec:15, refill:.27, p4:.25, coin:.4,  penalty:.05, idle:false },
-  { from:30, max:9, sec:12, refill:.24, p4:.4,  coin:.35, penalty:.06, idle:false },
-  { from:45, max:9, sec:10, refill:.22, p4:.5,  coin:.3,  penalty:.08, idle:false },
-];
-const cfg = () => LEVELS[level - 1];
+const LEVELS = SnapLogic.LEVELS;
+let cfgKey = '', cfgVal = null;   // worked out again only when level, answers or difficulty change
+const cfg = () => { const k = level + '|' + solved + '|' + diff; if (k !== cfgKey) { cfgKey = k; cfgVal = SnapLogic.cfgFor(level, solved, diff); } return cfgVal; };
 
 /* ================= saved progress ================= */
 const store = { get:(k, d) => { try { return JSON.parse(localStorage.getItem('ssm-' + k)) ?? d; } catch { return d; } }, set:(k, v) => localStorage.setItem('ssm-' + k, JSON.stringify(v)) };
 const UPG0 = { time:0, luck:0, hints:1, second:0, refill:0, golden:0, gift:0, streakc:0, shuffle:1, nopen:0,
                sndMarimba:1, sndChimes:0, sndBubbles:0, sndCoins:0, effects:0, faces:0, bare:0, snd:'marimba', effectsOn:true, facesOn:true, bareOn:true };
-let best = store.get('best', 0), total = store.get('total', 0), coins = store.get('coins', 0), upg = Object.assign({}, UPG0, store.get('upg', {}));
+let diff = store.get('diff', 'normal'); if (!['easy', 'normal', 'hard'].includes(diff)) diff = 'normal';
+const bestKey = () => diff === 'normal' ? 'best' : 'best-' + diff;
+let best = store.get(bestKey(), 0), total = store.get('total', 0), coins = store.get('coins', 0), upg = Object.assign({}, UPG0, store.get('upg', {}));
 // kind: lvl = levels · charge = buy uses · once = buy once · snd = sound pack · toggle = buy once, then on/off
 const SHOP = [
   { id:'time',    cat:'time',  kind:'lvl',    max:5, cost:l => [10, 20, 35, 55, 80][l] },
@@ -636,12 +649,15 @@ let secondUsed = false;
 /* ================= game state ================= */
 const $ = id => document.getElementById(id);
 const COLORS = ['--c1','--c2','--c3','--c4','--c5','--c6'];
-let tray = [], sel = [], target = 0, need = 3, solution = [], score = 0, streak = 0, solved = 0, level = 1, runCoins = 0;
+let op = '+', tray = [], sel = [], target = 0, need = 3, solution = [], score = 0, streak = 0, solved = 0, level = 1, runCoins = 0;
 let runId = 0, paused = false, time = 1, running = false, busy = false, lastTick = 0, lastAct = 0, idleShown = false, scale = 1;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const newBlock = () => ({ v: Math.random() < .07 ? 0 : rnd(1, cfg().max), c: COLORS[rnd(0, 5)], id: Math.random(), coins: 0 });
+const newBlock = () => SnapLogic.newBlock(cfg(), Math.random, tray);
+const kick3d = (i, k) => { if (window.view3d && view3d.on) view3d.kick(i, k); };
+const fillOf = b => b.v === 0 ? '--c0' : b.v < 0 ? '--neg' : b.c;
+const fv = v => SnapLogic.fmtVal(v);
 // at most one 0 on the tray at a time
-function capZeros() { let z = 0; tray.forEach(b => { if (b.v === 0 && ++z > 1) b.v = rnd(1, cfg().max); }); }
+function capZeros() { SnapLogic.capTray(tray, cfg(), Math.random); }
 
 /* ---------- frame scaling (mockup only): scale the whole phone, never squeeze it ---------- */
 function fit() {
@@ -670,22 +686,16 @@ function bump(id) { const e = $(id); e.classList.remove('bump'); void e.offsetWi
 
 /* ---------- target: pick blocks that ARE on the tray, so there is always an answer ---------- */
 function newTarget(roll = true, dropIds = []) {
-  need = Math.random() < cfg().p4 ? 4 : 3;
-  do { solution = [...tray.keys()].sort(() => Math.random() - .5).slice(0, need); target = solution.reduce((s, i) => s + tray[i].v, 0); } while (target === 0);
-  // coins sit only on blocks of the answer, so they point the way
-  tray.forEach(b => { b.coins = 0; b.gold = false; });
-  const hot = streak >= 5 && upg.streakc > 0;                                   // streak coins: 5+ in a row
-  if (hot || Math.random() < Math.min(1, cfg().coin + upg.luck * .1)) {
-    const k = hot ? need : level === 1 ? rnd(2, need) : rnd(1, 2);
-    solution.slice(0, k).forEach(i => tray[i].coins = Math.min(5, (Math.random() < .55 ? 1 : Math.random() < .7 ? 2 : 3) + (hot ? upg.streakc : 0)));
-  }
-  if (upg.golden && Math.random() < upg.golden * .06) { const b = tray[solution[need - 1]]; b.gold = true; b.coins = 0; }
+  const c = cfg(), r = SnapLogic.makeTarget(tray, c, Math.random);
+  need = r.need; op = r.op; solution = r.solution; target = r.target;
+  // coins mostly sit on the answer; from level 3 some sit on wrong blocks too
+  SnapLogic.placeCoins(tray, r, c, { level, chance: c.coin + upg.luck * .1, hot: streak >= 5 && upg.streakc > 0, streakc: upg.streakc, golden: upg.golden }, Math.random);
   drawSlots(); drawTray(dropIds); updHint();
   const el = $('target');
   if (!roll) { el.textContent = target; targetAt = performance.now(); return; }
   let n = 0; const steps = 7;
   const spin = () => {                                                                                        // slot-machine roll
-    if (n++ < steps) { el.textContent = rnd(1, cfg().max * need); play('roll'); setTimeout(spin, 35 + n * 8); }
+    if (n++ < steps) { el.textContent = rnd(1, op === '×' ? 81 : cfg().max * need); play('roll'); setTimeout(spin, 35 + n * 8); }
     else { el.textContent = target; el.classList.remove('land'); void el.offsetWidth; el.classList.add('land'); play('land'); targetAt = performance.now(); }
   };
   spin();
@@ -696,30 +706,30 @@ function showSel() {
   $('tray').classList.toggle('picking', sel.length > 0);
   document.querySelectorAll('.slot').forEach((s, k) => {
     if (s.classList.contains('full')) return;
-    const b = sel[k]; s.classList.toggle('pre', !!b); s.textContent = b ? b.v : '';
-    if (b) s.style.setProperty('--fill', `var(${b.v === 0 ? '--c0' : b.c})`);
+    const b = sel[k]; s.classList.toggle('pre', !!b); s.textContent = b ? fv(b.v) : '';
+    if (b) s.style.setProperty('--fill', `var(${fillOf(b)})`);
   });
 }
 function updHint(msg, warn) {
   showSel();
   const h = $('hint'); h.classList.toggle('warn', !!warn);
   if (msg) { h.textContent = msg; return; }
-  if (!sel.length) { h.textContent = tr('pick')(need); return; }
-  const sum = sel.reduce((s, b) => s + b.v, 0);
-  h.innerHTML = `<span class="bdi">${sel.map(b => b.v).join(' + ')} = <span class="sum">${sum}</span></span>`;
+  if (!sel.length) { h.textContent = op === '×' ? tr('pickMul') : tr('pick')(need); return; }
+  const vals = sel.map(b => b.v);
+  h.innerHTML = `<span class="bdi">${SnapLogic.fmtExpr(vals, op)} = <span class="sum">${fv(SnapLogic.evalSel(vals, op))}</span></span>`;
 }
 function drawSlots() {
   const s = $('slots'); s.innerHTML = '';
-  for (let i = 0; i < need; i++) { if (i) s.insertAdjacentHTML('beforeend', '<span class="plus">+</span>'); s.insertAdjacentHTML('beforeend', '<div class="slot"></div>'); }
+  for (let i = 0; i < need; i++) { if (i) s.insertAdjacentHTML('beforeend', `<span class="plus">${op}</span>`); s.insertAdjacentHTML('beforeend', '<div class="slot"></div>'); }
 }
 function drawTray(dropIds = []) {
   const t = $('tray'); t.innerHTML = '';
   tray.forEach((b, i) => {
     const el = document.createElement('button');
     const bare = bareOn(), ch = facesOn() && !bare;
-    el.type = 'button'; el.className = 'blk' + (sel.includes(b) ? ' sel' : '') + (b.gold ? ' goldb' : '') + (bare ? ' bare' : '') + (ch ? ' char' : ''); el.dataset.i = i;
-    el.style.setProperty('--fill', `var(${b.v === 0 ? '--c0' : b.c})`); el.style.setProperty('--d', (-Math.random() * 3).toFixed(2) + 's');
-    el.innerHTML = `<span class="face">${ch ? `<span class="num">${b.v}</span><i class="eyes"><b></b><b></b></i><i class="cheeks"><b></b><b></b></i><i class="mouth"></i>` : b.v}</span>` +
+    el.type = 'button'; el.className = 'blk' + (b.v < 0 ? ' neg' : '') + (sel.includes(b) ? ' sel' : '') + (b.gold ? ' goldb' : '') + (bare ? ' bare' : '') + (ch ? ' char' : ''); el.dataset.i = i;
+    el.style.setProperty('--fill', `var(${fillOf(b)})`); el.style.setProperty('--d', (-Math.random() * 3).toFixed(2) + 's');
+    el.innerHTML = `<span class="face">${ch ? `<span class="num bdi">${fv(b.v)}</span><i class="eyes"><b></b><b></b></i><i class="cheeks"><b></b><b></b></i><i class="mouth"></i>` : `<span class="bdi">${fv(b.v)}</span>`}</span>` +
       (b.coins ? `<span class="coins">${'<span class="coin"></span>'.repeat(Math.min(3, b.coins))}${b.coins > 3 ? `<b class="ccount bdi">×${b.coins}</b>` : ''}</span>` : '') + (b.gold ? '<span class="x5 bdi">×5</span>' : '');
     el.addEventListener('pointerdown', () => { if (!running || busy || paused) return; el.classList.add('down'); play('thock'); buzz(6); });
     el.addEventListener('pointerup', () => el.classList.remove('down'));
@@ -741,24 +751,23 @@ function tapBlock(i, el) {
   if (!running || busy || paused) return;
   lastAct = performance.now(); idleShown = false;
   const b = tray[i];
-  el.classList.remove('squish'); void el.offsetWidth; el.classList.add('squish');
+  el.classList.remove('squish'); void el.offsetWidth; el.classList.add('squish'); kick3d(i, 'squish');
   if (sel.includes(b)) { sel = sel.filter(x => x !== b); el.classList.remove('sel'); play('untap'); updHint(); return; }
   sel.push(b); el.classList.add('sel'); buzz(10);
-  const sum = sel.reduce((s, x) => s + x.v, 0);
-  if (sum > target) {                                                                             // forgiving: only the last block bounces back
-    sel.pop(); el.classList.remove('sel'); el.classList.remove('bounceback'); void el.offsetWidth; el.classList.add('bounceback');
-    play('bounce'); updHint(tr('tooBig'), true); setTimeout(() => updHint(), 900); return;
+  const minusLeft = tray.some(x => x.v < 0 && !sel.includes(x));
+  if (SnapLogic.tooFar(sel.map(x => x.v), target, op, minusLeft)) {                                                                             // forgiving: only the last block bounces back
+    sel.pop(); el.classList.remove('sel'); el.classList.remove('bounceback'); void el.offsetWidth; el.classList.add('bounceback'); kick3d(i, 'bounce');
+    play('bounce'); updHint(op === '×' ? tr('noFit') : tr('tooBig'), true); setTimeout(() => updHint(), 900); return;
   }
   updHint();
   if (sel.length === need) check();
 }
 function check() {
-  const sum = sel.reduce((s, b) => s + b.v, 0);
-  if (sum === target) return win();
+  if (SnapLogic.evalSel(sel.map(b => b.v), op) === target) return win();
   busy = true; streak = 0; showStreak(); play('boing'); buzz([30, 40, 30]); updHint(pickWord('tries'), true);
   if (!upg.nopen) time = Math.max(.02, time - cfg().penalty);
   $('plate').classList.remove('nope'); void $('plate').offsetWidth; $('plate').classList.add('nope');
-  setTimeout(() => { sel.forEach(b => { const e = blkEl(b); e.classList.remove('sel'); e.classList.add('bounceback'); }); sel = []; busy = false; setTimeout(() => updHint(), 600); }, 360);
+  setTimeout(() => { sel.forEach(b => { const e = blkEl(b); e.classList.remove('sel'); e.classList.add('bounceback'); kick3d(tray.indexOf(b), 'bounce'); }); sel = []; busy = false; setTimeout(() => updHint(), 600); }, 360);
 }
 
 /* ---------- the satisfying part ---------- */
@@ -784,7 +793,7 @@ function win() {
       .onfinish = () => {
         if (rid !== runId) return;
         el.classList.add('gone');
-        const s = slots[k], b = picked[k]; s.classList.remove('pre'); s.style.setProperty('--fill', `var(${b.v === 0 ? '--c0' : b.c})`); s.textContent = b.v; s.classList.add('full');
+        const s = slots[k], b = picked[k]; s.classList.remove('pre'); s.style.setProperty('--fill', `var(${fillOf(b)})`); s.textContent = fv(b.v); s.classList.add('full');
         play('magnet', 0, k); buzz(12); bits(to.x, to.y, 7, 40);
       };
   });
@@ -798,21 +807,23 @@ function win() {
     $('plate').classList.remove('squash'); void $('plate').offsetWidth; $('plate').classList.add('squash');
     ring(slotsR.x, slotsR.y, '#fff', 7); ring(slotsR.x, slotsR.y, '#ffe9a8', 5); bits(slotsR.x, slotsR.y, fxOn() ? 44 : 22, fxOn() ? 190 : 140); shake(false);
     if (fxOn()) fireworks();
-    const gain = 10 * need + 5 * Math.min(streak - 1, 10); score += gain; $('score').textContent = score; bump('scoreBox');
+    const gain = SnapLogic.gainFor(need, op, streak); score += gain; $('score').textContent = score; bump('scoreBox');
     floatText(p.x, p.y - p.h / 2 + 10, '+' + gain);
-    if (score > best) { const first = best > 0 && score - gain <= best; if (first) setTimeout(() => { if (rid === runId) banner(tr('bestW')); }, 900); best = score; store.set('best', best); $('best').textContent = best; bump('bestBox'); if (first) play('levelUp', .3); }
+    if (score > best) { const first = best > 0 && score - gain <= best; if (first) setTimeout(() => { if (rid === runId) banner(tr('bestW')); }, 900); best = score; store.set(bestKey(), best); $('best').textContent = best; bump('bestBox'); if (first) play('levelUp', .3); }
     // one encouragement per answer: the most special thing wins
     const fast = performance.now() - targetAt < 2500, wasClutch = time < .2, hadGold = picked.some(b => b.gold);
     if ([3, 5, 8, 12, 16].includes(streak)) { play('whoosh', .15); praise(tr('praise')[[3, 5, 8, 12, 16].indexOf(streak)]); }
     else if (wasClutch) cheer(tr('clutch'), '#c0605a', true);
     else if (hadGold) cheer(tr('goldW'), '#d9a22a', true);
+    else if (op === '×') cheer(tr('mulW'), '#7a5fa0', true);
+    else if (need === 5) cheer(tr('fiveW'), '#c0607e', true);
     else if (need === 4) cheer(tr('four'), '#5f8fc0', true);
     else if (fast) cheer(tr('fast'), '#e0a020', true);
     else cheer(pickWord('cheers'));
     if ([10, 25, 50, 100].includes(solved)) setTimeout(() => { if (rid === runId) banner(tr('countW')(solved)); }, 600);
     showStreak();
     time = Math.min(1, time + cfg().refill + upg.refill * .04); $('timer').classList.add('refill'); setTimeout(() => $('timer').classList.remove('refill'), 400);
-    const newLevel = LEVELS.filter(l => solved >= l.from).length;
+    const newLevel = SnapLogic.levelFor(solved, diff);
     setTimeout(() => {
       if (rid !== runId) return;
       const used = new Set(picked), fresh = [];
@@ -864,6 +875,8 @@ function updUnlock() {
 }
 function checkNewStyle() { const s = STYLES.find(x => x.need === total && x.need > 0); if (s) setTimeout(() => banner(tr('newStyle')(tr('sNames')[s.id])), 700); }
 function drawHome() {
+  $('diffs').innerHTML = ['easy', 'normal', 'hard'].map(d => `<button type="button" role="radio" aria-checked="${d === diff}" class="key dbtn${d === diff ? ' on' : ''}" data-d="${d}">${tr('diffs')[d]}</button>`).join('');
+  $('diffs').querySelectorAll('.dbtn').forEach(b => b.onclick = () => { if (diff === b.dataset.d) return; diff = b.dataset.d; store.set('diff', diff); best = store.get(bestKey(), 0); play('magnet', 0, ['easy', 'normal', 'hard'].indexOf(diff)); buzz(10); drawHome(); });
   $('homeBest').textContent = best; $('homeCoins').textContent = coins; $('homeTotal').textContent = total;
   const box = $('styles'); box.innerHTML = '';
   $('stylesSum').textContent = tr('openOf')(STYLES.filter(s => total >= s.need).length, STYLES.length);
@@ -944,14 +957,14 @@ function useHint(auto) {
   const solB = solution.map(i => tray[i]);
   if (sel.some(b => !solB.includes(b))) { sel.forEach(b => blkEl(b).classList.remove('sel')); sel = []; updHint(); }
   const b = solB.find(x => !sel.includes(x)); if (!b) return;
-  const el = blkEl(b); el.classList.remove('hintme'); void el.offsetWidth; el.classList.add('hintme'); setTimeout(() => el.classList.remove('hintme'), 1900);
+  const el = blkEl(b); el.classList.remove('hintme'); void el.offsetWidth; el.classList.add('hintme'); kick3d(tray.indexOf(b), 'hint'); setTimeout(() => el.classList.remove('hintme'), 1900);
   play('hint');
 }
 function updHintBtn() { $('hintCnt').textContent = upg.hints; $('hintBtn').disabled = upg.hints <= 0; $('shufCnt').textContent = upg.shuffle; $('shufBtn').disabled = upg.shuffle <= 0; }
 function useShuffle() {
   if (!running || busy || paused || upg.shuffle <= 0) return;
   upg.shuffle--; store.set('upg', upg); updHintBtn(); lastAct = performance.now();
-  sel = []; tray = Array.from({ length:9 }, newBlock); capZeros();
+  sel = []; tray = SnapLogic.fillTray(cfg(), Math.random);
   play('shuffle'); buzz([10, 20, 10, 20, 10]); shake(false);
   newTarget(true, tray.map(b => b.id));
 }
@@ -1012,9 +1025,9 @@ function drawShop() {
 
 function start() {
   runId++; paused = false; $('pause').classList.remove('show');
-  level = 1; tray = Array.from({ length:9 }, newBlock); capZeros(); sel = []; score = 0; streak = 0; solved = 0; runCoins = 0; time = 1; busy = false; running = true; lastAct = performance.now(); idleShown = false;
-  $('score').textContent = 0; $('best').textContent = best; $('coins').textContent = coins; $('lvl').textContent = tr('level') + ' 1'; showStreak(); $('over').classList.remove('show');
-  secondUsed = false;
+  solved = 0; level = SnapLogic.levelFor(0, diff); tray = SnapLogic.fillTray(cfg(), Math.random); sel = []; score = 0; streak = 0; solved = 0; runCoins = 0; time = 1; busy = false; running = true; lastAct = performance.now(); idleShown = false;
+  best = store.get(bestKey(), 0); $('score').textContent = 0; $('best').textContent = best; $('coins').textContent = coins; $('lvl').textContent = tr('level') + ' ' + level; best = store.get(bestKey(), 0); showStreak(); $('over').classList.remove('show');
+  secondUsed = false; if (window.view3d) view3d.onStart();
   updHintBtn(); updUnlock(); newTarget(false, tray.map(b => b.id));
   const today = new Date().toISOString().slice(0, 10), rid = runId;
   if (upg.gift && store.get('giftDay', '') !== today) {
@@ -1031,7 +1044,7 @@ function goPlay() {
   const cx = (b.left + b.width / 2 - R.left) / k, cy = (b.top + b.height / 2 - R.top) / k;
   w.style.setProperty('--cx', cx + 'px'); w.style.setProperty('--cy', cy + 'px');
   const n = { wood:'<div class="w l"></div><div class="w r"></div>', neon:'<div class="w"></div><div class="w ring"></div>', paper:'<div class="w"></div>'.repeat(5) }[st] || '<div class="w"></div>';
-  w.className = 'wipe show w-' + st; w.innerHTML = n;
+  w.className = 'wipe show w-' + st; w.innerHTML = n; w.style.pointerEvents = '';
   $('play').classList.add('go'); play('start', 0, st); buzz([15, 40, 25]);
   const ws = [...w.children], E = 'cubic-bezier(.6,0,.4,1)';
   const IN = {
@@ -1053,7 +1066,7 @@ function goPlay() {
     paper: () => ws.map((el, i) => el.animate([{ transform:'none' }, { transform:`translateX(${i % 2 ? -105 : 105}%) rotate(${i % 2 ? -4 : 4}deg)` }], { duration:260, delay:i * 45, easing:'ease-in', fill:'both' })),
   };
   Promise.all((IN[st] || IN.clay)().map(a => a.finished)).then(() => {
-    $('home').classList.remove('show'); $('play').classList.remove('go'); start();
+    $('home').classList.remove('show'); $('play').classList.remove('go'); start(); w.style.pointerEvents = 'none';   // taps go to the game while the curtain opens
     setTimeout(() => Promise.all((OUT[st] || OUT.clay)().map(a => a.finished)).then(() => { w.className = 'wipe'; w.innerHTML = ''; going = false; }), 120);
   });
 }
@@ -1076,6 +1089,9 @@ $('demoUnlock').onclick = () => { total += 100; store.set('total', total); drawH
 $('hintBtn').onclick = () => useHint(false);
 $('shufBtn').onclick = () => useShuffle();
 $('demoCoins').onclick = () => { coins += 200; store.set('coins', coins); drawHome(); drawShop(); $('coins').textContent = coins; };
+function upd3dBtn() { const on = !!(window.view3d && view3d.on); document.querySelectorAll('.dimBtn').forEach(b => { b.textContent = on ? '3D' : '2D'; b.classList.toggle('off', !on); b.style.display = window.view3d ? '' : 'none'; }); }
+document.querySelectorAll('.dimBtn').forEach(b => b.onclick = () => { if (!window.view3d) return; const on = view3d.set(!view3d.on); play(on ? 'magnet' : 'untap', 0, 2); buzz(10); upd3dBtn(); });
+addEventListener('snapz3d', upd3dBtn); upd3dBtn();
 document.querySelectorAll('.langBtn').forEach(b => b.onclick = () => { lang = lang === 'he' ? 'en' : 'he'; applyLang(); });
 document.querySelectorAll('.muteBtn').forEach(b => b.onclick = () => {
   muted = !muted;
@@ -1089,6 +1105,7 @@ if (new URLSearchParams(location.search).has('pc')) $('vPc').onclick();
 
 fit(); applyStyle(); applyLang(); showHome(); requestAnimationFrame(loop);
 </script>
+<script type="module" src="js/view3d.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 </script>
