@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: game name and logo</title>
+<style>
+  :root { --c1:#f7b7a3; --c2:#a8d8c8; --c3:#c7b8ea; --c4:#ffd98a; --c5:#9cc9f0; --c6:#f5a9c8; --ink:#4d3f52; --muted:#8c7a88; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:18px/1.45 system-ui,"Segoe UI",sans-serif; color:var(--ink); background:radial-gradient(120% 80% at 50% 0%,#f3e6dc,#ead6c8); min-height:100vh; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr)); }
+  .card { background:#fff8f2; border-radius:24px; padding:18px; box-shadow:inset -5px -6px 10px #0000001c, inset 5px 5px 10px #ffffffa0, 0 6px 12px #0000001a; display:flex; flex-direction:column; gap:14px; cursor:pointer; }
+  .head { display:flex; align-items:center; gap:10px; }
+  .letter { display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; font-size:16px; }
+  .rec { font-size:13px; background:#e6f6ea; color:#1f7a3a; padding:2px 10px; border-radius:999px; }
+  .why { color:var(--muted); font-size:16px; margin:0; }
+  .show { display:flex; align-items:center; gap:22px; flex-wrap:wrap; justify-content:center; padding:10px 0; }
+
+  /* logo: clay letter blocks, last one is gold */
+  .logo { display:flex; gap:6px; direction:ltr; }
+  .logo span { width:54px; height:60px; border-radius:17px; background:var(--fill); display:grid; place-items:center; font:900 38px system-ui; color:var(--ink);
+    box-shadow:inset -5px -6px 10px #0000001f, inset 5px 5px 10px #ffffffa8, 0 6px 0 color-mix(in srgb,var(--fill) 70%,#6b4a3a), 0 10px 14px #00000024; transform:rotate(var(--r)); }
+  .logo span.gold { background:linear-gradient(145deg,#fff6c8,#f4c542 55%,#d9a22a); box-shadow:inset -5px -6px 10px #0000001f, inset 5px 5px 10px #ffffffa8, 0 6px 0 #b8861d, 0 0 22px 4px #ffd54a88; }
+  .logo.drop span { animation:ldrop .55s cubic-bezier(.3,1.5,.5,1) backwards; }
+  @keyframes ldrop { 0% { transform:translateY(-120px) rotate(0); opacity:0; } 60% { transform:translateY(6px) scale(1.1,.88) rotate(var(--r)); opacity:1; } 100% { transform:rotate(var(--r)); } }
+
+  /* app icon (phone home screen) */
+  .iconwrap { text-align:center; font-size:13px; color:var(--muted); }
+  .appicon { width:96px; height:96px; border-radius:24px; background:linear-gradient(160deg,#f6e2d6,#ecd0c0); position:relative; box-shadow:0 6px 16px #0002; margin:0 auto 6px; overflow:hidden; }
+  .appicon .big { position:absolute; left:14px; top:20px; width:58px; height:58px; border-radius:18px; background:var(--fill); display:grid; place-items:center; font:900 36px system-ui; color:var(--ink);
+    box-shadow:inset -4px -5px 8px #0000001f, inset 4px 4px 8px #ffffffa8, 0 5px 0 color-mix(in srgb,var(--fill) 70%,#6b4a3a); }
+  .appicon .gc { position:absolute; right:10px; top:10px; width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff6c8,#f4c542 45%,#c9951b); box-shadow:inset 0 0 0 3px #e0ad2a, 0 2px 4px #0003; display:grid; place-items:center; font:900 18px system-ui; color:#8a6210; }
+  .iconlabel { font-size:13px; color:var(--ink); font-weight:600; }
+  .note { color:var(--muted); font-size:15px; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Name and logo</h1>
+  <p class="lead">Short English names. Tap a card to hear its logo snap together. Each also shows the phone home-screen icon.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Mockup only · v0.1 · 2026-12-14 · Names not yet checked against app stores.</p>
+</main>
+<script>
+const NAMES = [
+  { name:'SNAPZ', rec:true,  why:'"Snap" is the core feeling: blocks snapping into place. The Z makes it playful and easy to remember.' },
+  { name:'SUMO',  why:'Sum + a cute, chunky character. Short and friendly; the clay style fits a round mascot.' },
+  { name:'KLIK',  why:'All about the clicky feel. Four letters, works in any language.' },
+  { name:'THOCK', why:'The word keyboard fans use for the deep, satisfying key sound. A bit "insider", very distinct.' },
+];
+const FILLS = ['--c1','--c2','--c3','--c5','--c6','--c4'], ROT = [-6, 4, -3, 5, -4, -8];
+
+let ac, out;
+function audio() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .8; out.connect(ac.destination); } if (ac.state !== 'running') ac.resume(); }
+function tone(t, f, { type='sine', dur=.1, gain=.4, f2=null } = {}) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02); }
+function noise(t, f, dur, gain) { const n = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = n; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = 3; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); }
+const thock = t => { noise(t, 700, .06, .5); tone(t, 250, { type:'triangle', dur:.08, gain:.4, f2:200 }); };
+const snap = t => { noise(t, 3500, .015, .5); tone(t + .016, 1100, { dur:.12, gain:.22, f2:760 }); tone(t + .016, 130, { dur:.08, gain:.4 }); [1, 1.26, 1.5, 2].forEach((m, i) => tone(t + .08 + i * .05, 523 * m, { dur:.6, gain:.16 })); };
+
+const grid = document.getElementById('grid');
+NAMES.forEach((n, idx) => {
+  const c = document.createElement('div'); c.className = 'card';
+  const blocks = [...n.name].map((ch, i) => `<span class="${i === n.name.length - 1 ? 'gold' : ''}" style="--fill:var(${FILLS[i]});--r:${ROT[i]}deg;animation-delay:${i * .09}s">${ch}</span>`).join('');
+  c.innerHTML = `<div class="head"><span class="letter">${'ABCD'[idx]}</span><b style="font-size:22px">${n.name[0] + n.name.slice(1).toLowerCase()}</b>${n.rec ? '<span class="rec">recommended</span>' : ''}</div>
+    <div class="show"><div class="logo drop">${blocks}</div>
+      <div class="iconwrap"><div class="appicon"><div class="big" style="--fill:var(${FILLS[2]})">${n.name[0]}</div><div class="gc">+</div></div><div class="iconlabel">${n.name[0] + n.name.slice(1).toLowerCase()}</div></div></div>
+    <p class="why">${n.why}</p>`;
+  c.onclick = () => {
+    audio(); const lg = c.querySelector('.logo'); lg.classList.remove('drop'); void lg.offsetWidth; lg.classList.add('drop');
+    const t = ac.currentTime + .05; [...n.name].forEach((_, i) => (i === n.name.length - 1 ? snap : thock)(t + .3 + i * .09));
+  };
+  grid.appendChild(c);
+});
+</script>
+</body>
+</html>

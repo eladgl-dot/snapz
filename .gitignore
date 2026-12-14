@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+docs/Project helper.html
+docs/.helper-version.js
+docs/.helper-state.json
