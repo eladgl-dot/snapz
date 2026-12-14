@@ -65,7 +65,8 @@ Phase: 4
 - [x] All 5 styles in 3D; faces and numbers-only upgrades in 3D; 3D/2D button
 - [x] Auto fallback to 2D (no WebGL or under 40 fps for 4 s): tested with a forced 25 fps
 - [x] Offline cache includes the 3D files; offline test passes with 3D on
-- [x] code-reviewer agent before publishing
+- [x] code-reviewer agent before publishing: no rule bugs; fixed 9 findings (fair slow-phone check: 26 fps, ignores background, 2D saved only after 2 slow visits · 2D on WebGL context loss/errors · texture cap · service-worker clone + fresh install fetch · best per difficulty · cached cfg · ×5/coin count visible in 3D · no ring on flying blocks). Not fixed: iPhone tilt sway (needs a permission prompt), glue tests.
+- [x] Published v2.0.0 (2026-12-14); live tests pass: offline + 3D offline, × round, 3D/2D button
 - [ ] Owner checks on a real phone: smoothness, 3D look, difficulty
 
 ## Owner answers (round 5)
